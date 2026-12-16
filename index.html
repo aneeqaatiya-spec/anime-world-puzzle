@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Puzzle - Anime Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- START SCREEN -->
+    <section id="welcomeScreen" class="screen welcome-screen">
+        <div class="welcome-content">
+            <p class="eyebrow">ANIME PUZZLE ADVENTURE</p>
+            <h1>SHADOW <span>PUZZLE</span></h1>
+            <p class="welcome-description">
+                Slide • Solve • Conquer
+            </p>
+            <button id="startBtn" class="main-btn">START GAME</button>
+            <p class="welcome-footer">15 Levels · 3 Challenges · One Adventure</p>
+        </div>
+    </section>
+
+    <!-- LEVEL SELECTION SCREEN -->
+    <section id="levelScreen" class="screen level-screen hidden">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">YOUR ADVENTURE BEGINS</p>
+                <h2>SELECT <span>LEVEL</span></h2>
+            </div>
+            <button id="homeBtn" class="icon-btn">⌂</button>
+        </header>
+
+        <div class="difficulty-heading">
+            <span class="difficulty-dot easy-dot"></span>
+            <h3>01 — EASY</h3>
+            <span>Levels 1–5</span>
+        </div>
+        <div id="easyLevels" class="level-grid"></div>
+
+        <div class="difficulty-heading">
+            <span class="difficulty-dot moderate-dot"></span>
+            <h3>02 — MODERATE</h3>
+            <span>Levels 6–10</span>
+        </div>
+        <div id="moderateLevels" class="level-grid"></div>
+
+        <div class="difficulty-heading">
+            <span class="difficulty-dot hard-dot"></span>
+            <h3>03 — HARD</h3>
+            <span>Levels 11–15</span>
+        </div>
+        <div id="hardLevels" class="level-grid"></div>
+
+        <div class="progress-area">
+            <p id="progressText">0 / 15 LEVELS COMPLETED</p>
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen game-screen hidden">
+
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">SHADOW PUZZLE</p>
+                <h2 id="gameTitle">SOLVE THE PUZZLE</h2>
+                <p id="gameDifficulty">EASY CHALLENGE</p>
+            </div>
+            <button id="allLevelsBtn" class="small-btn">LEVELS</button>
+        </header>
+
+        <!-- TIMER / MOVES / LEVEL -->
+        <div class="game-stats">
+            <div class="stat-box">
+                <span class="stat-icon">◷</span>
+                <div>
+                    <small>TIME</small>
+                    <strong id="timer">00:00</strong>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-icon">✦</span>
+                <div>
+                    <small>MOVES</small>
+                    <strong id="moves">0</strong>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-icon">◇</span>
+                <div>
+                    <small>LEVEL</small>
+                    <strong id="levelNumber">1 / 15</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- PUZZLE BOARD -->
+        <main class="game-layout">
+            <div class="puzzle-container">
+                <div id="puzzleBoard" class="puzzle-board"></div>
+            </div>
+        </main>
+
+        <p id="gameMessage" class="game-message">
+            Tap a tile next to the empty space to move it.
+        </p>
+
+        <!-- GAME BUTTONS -->
+        <div class="game-controls">
+            <button id="shuffleBtn" class="control-btn">✧ SHUFFLE</button>
+            <button id="restartBtn" class="control-btn">↻ RESTART</button>
+            <button id="homeGameBtn" class="control-btn">⌂ HOME</button>
+        </div>
+    </section>
+
+    <!-- LEVEL COMPLETE SCREEN -->
+    <section id="winScreen" class="screen win-screen hidden">
+        <div class="win-content">
+            <p class="eyebrow">CHALLENGE COMPLETED</p>
+            <div class="win-symbol">✦</div>
+            <h1 id="winTitle">LEVEL COMPLETE!</h1>
+            <p id="winMessage">You solved the puzzle!</p>
+
+            <div class="result-stats">
+                <div>
+                    <small>TIME</small>
+                    <strong id="finalTime">00:00</strong>
+                </div>
+                <div>
+                    <small>MOVES</small>
+                    <strong id="finalMoves">0</strong>
+                </div>
+            </div>
+
+            <button id="nextLevelBtn" class="main-btn">NEXT LEVEL →</button>
+            <button id="allLevelsBtnWin" class="secondary-btn">ALL LEVELS</button>
+        </div>
+    </section>
+
+    <!-- FINAL VICTORY SCREEN -->
+    <section id="finalScreen" class="screen final-screen hidden">
+        <div class="final-content">
+            <p class="eyebrow">THE ULTIMATE ACHIEVEMENT</p>
+            <div class="win-symbol">♛</div>
+            <h1>YOU DID IT!</h1>
+            <h2>ALL 15 LEVELS COMPLETED</h2>
+            <p>You are the Shadow Puzzle Master.</p>
+            <button id="finishBtn" class="main-btn">PLAY AGAIN</button>
+            <button id="finalHomeBtn" class="secondary-btn">HOME</button>
+        </div>
+    </section>
+    <script src="script.js" ></script>
+
+</body>
+</html>
