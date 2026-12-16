@@ -715,22 +715,22 @@ button {
     }
 }
 /* LEVEL 1 TO 15 ANIME IMAGES */
+.image-level-1 { --puzzle-image: url("level 1.png"); }
+.image-level-2 { --puzzle-image: url("level 2.png"); }
+.image-level-3 { --puzzle-image: url("level 3.png"); }
+.image-level-4 { --puzzle-image: url("level 4.png"); }
+.image-level-5 { --puzzle-image: url("level 5.png"); }
+.image-level-6 { --puzzle-image: url("level 6.png"); }
+.image-level-7 { --puzzle-image: url("level 7.png"); }
+.image-level-8 { --puzzle-image: url("level 8.png"); }
+.image-level-9 { --puzzle-image: url("level 9.png"); }
+.image-level-10 { --puzzle-image: url("level 10.png"); }
+.image-level-11 { --puzzle-image: url("level 11.png"); }
+.image-level-12 { --puzzle-image: url("level 12.png"); }
+.image-level-13 { --puzzle-image: url("level 13.png"); }
+.image-level-14 { --puzzle-image: url("level 14.png"); }
+.image-level-15 { --puzzle-image: url("level 15.png"); }
 
-.image-level-1  { --puzzle-image: url("level 1.png"); }
-.image-level-2  { --puzzle-image: url("level 2.png"); }
-.image-level-3  { --puzzle-image: url("image/level 3.png"); }
-.image-level-4  { --puzzle-image: url("image/level 4.png"); }
-.image-level-5  { --puzzle-image: url("image/level 5.png"); }
-.image-level-6  { --puzzle-image: url("image/level 6.png"); }
-.image-level-7  { --puzzle-image: url("image/level 7.png"); }
-.image-level-8  { --puzzle-image: url("image/level 8.png"); }
-.image-level-9  { --puzzle-image: url("image/level 9.png"); }
-.image-level-10 { --puzzle-image: url("image/level 10.png"); }
-.image-level-11 { --puzzle-image: url("image/level 11.png"); }
-.image-level-12 { --puzzle-image: url("image/level 12.png"); }
-.image-level-13 { --puzzle-image: url("image/level 13.png"); }
-.image-level-14 { --puzzle-image: url("image/level 14.png"); }
-.image-level-15 { --puzzle-image: url("image/level 15.png"); }
 /* LEVEL CARDS ANIME PICTURES */
 
 .level-thumbnail {
