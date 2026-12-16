@@ -1,0 +1,746 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* =====================================
+   1. GLOBAL DESIGN
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #090b1b;
+    --panel: #13162d;
+    --panel-light: #1c2040;
+    --purple: #9c70ff;
+    --violet: #c1a0ff;
+    --blue: #5b8dff;
+    --white: #f5f0ff;
+    --muted: #a7a5c5;
+    --border: rgba(177, 139, 255, .25);
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+}
+
+/* =====================================
+   2. START SCREEN
+   YAHAN APNI START SCREEN ANIME IMAGE LAGAO
+   FILE: jiya/start-bg.jpg
+===================================== */
+
+.welcome-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 18px;
+
+    background:
+        linear-gradient(90deg,
+        rgba(5, 7, 22, .90),
+        rgba(9, 10, 30, .60),
+        rgba(5, 7, 22, .85)),
+        url("jiya/start-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    isolation: isolate;
+}
+
+.welcome-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        transparent 10%,
+        rgba(7, 8, 24, .6) 100%
+    );
+    z-index: -1;
+}
+
+.welcome-content {
+    max-width: 700px;
+    position: relative;
+}
+
+.eyebrow {
+    color: #b99aff;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.welcome-content h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 8vw, 82px);
+    line-height: 1.1;
+    letter-spacing: 3px;
+    text-shadow: 0 0 30px rgba(160, 103, 255, .65);
+}
+
+.welcome-content h1 span {
+    display: block;
+    color: #b995ff;
+}
+
+.welcome-description {
+    color: #d5c8f5;
+    letter-spacing: 5px;
+    margin: 22px 0 35px;
+    font-size: 13px;
+}
+
+.main-btn {
+    border: 1px solid #c1a0ff;
+    background: linear-gradient(135deg, #7850d8, #39206f);
+    color: white;
+    padding: 15px 38px;
+    border-radius: 9px;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    box-shadow: 0 0 24px rgba(142, 91, 255, .3);
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 32px rgba(158, 111, 255, .7);
+}
+
+.welcome-footer {
+    margin-top: 28px;
+    color: #aaa4c8;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   3. LEVEL SELECTION BACKGROUND
+   YAHAN ANIME CITY / FANTASY IMAGE LAGAO
+   FILE: jiya/levels-bg.jpg
+===================================== */
+
+.level-screen {
+    padding: 35px 5%;
+    background:
+        linear-gradient(rgba(7, 9, 27, .91), rgba(9, 10, 30, .96)),
+        url("jiya/levels-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.page-header,
+.game-header {
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-header h2,
+.game-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(23px, 4vw, 34px);
+    letter-spacing: 2px;
+}
+
+.page-header h2 span {
+    color: var(--violet);
+}
+
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1c1b3a;
+    border: 1px solid var(--border);
+    color: white;
+    font-size: 22px;
+}
+
+.icon-btn:hover {
+    background: #6544aa;
+}
+
+.difficulty-heading {
+    max-width: 1100px;
+    margin: 28px auto 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.difficulty-heading h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.difficulty-heading > span:last-child {
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+}
+
+.difficulty-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.easy-dot { background: #61d5a4; }
+.moderate-dot { background: #62aaff; }
+.hard-dot { background: #ff6c9d; }
+
+.level-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.level-card {
+    position: relative;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: rgba(24, 25, 55, .9);
+    border-radius: 13px;
+    overflow: hidden;
+    color: white;
+    text-align: left;
+    padding: 0;
+}
+
+.level-card:hover:not(:disabled) {
+    transform: translateY(-5px);
+    border-color: #b28aff;
+    box-shadow: 0 0 22px rgba(150, 103, 255, .3);
+}
+
+.level-card:disabled {
+    cursor: not-allowed;
+    opacity: .48;
+}
+
+.level-thumbnail {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: #242342;
+    background-image: var(--level-image);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.level-thumbnail::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(7, 8, 24, .9));
+}
+
+.level-info {
+    position: relative;
+    padding: 11px;
+}
+
+.level-info strong {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+}
+
+.level-info small {
+    display: block;
+    color: #aaa5c9;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.level-number {
+    position: absolute;
+    z-index: 2;
+    top: 9px;
+    left: 9px;
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(9, 9, 28, .85);
+    border: 1px solid #b99aff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.level-card.completed {
+    border-color: #63d9ad;
+}
+
+.level-card.completed .level-number {
+    background: #28785f;
+    border-color: #8affd0;
+}
+
+.progress-area {
+    max-width: 1100px;
+    margin: 35px auto 0;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.progress-track {
+    height: 7px;
+    background: #252440;
+    border-radius: 20px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #7051d8, #bd91ff);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+/* =====================================
+   4. GAME SCREEN BACKGROUND
+   YAHAN SUBTLE ANIME SCENERY LAGAO
+   FILE: jiya/game-bg.jpg
+===================================== */
+
+.game-screen {
+    padding: 28px 15px 35px;
+    background:
+        linear-gradient(rgba(6, 8, 24, .92), rgba(8, 9, 28, .96)),
+        url("jiya/game-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+.game-header {
+    max-width: 850px;
+    margin-bottom: 22px;
+}
+
+.game-header h2 {
+    font-size: 22px;
+}
+
+.game-header > div > p:last-child {
+    color: #b7a2ed;
+    font-size: 11px;
+    margin-top: 7px;
+    letter-spacing: 2px;
+}
+
+.small-btn {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    background: #211c42;
+    padding: 10px 17px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.small-btn:hover {
+    background: #6344a6;
+}
+
+/* =====================================
+   5. TIMER / MOVES / LEVEL
+===================================== */
+
+.game-stats {
+    width: min(100%, 520px);
+    margin: 0 auto 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.stat-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 12px 7px;
+    background: rgba(26, 25, 57, .92);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.stat-icon {
+    color: #c1a0ff;
+    font-size: 21px;
+}
+
+.stat-box small {
+    display: block;
+    font-size: 9px;
+    color: #aaa4c8;
+    letter-spacing: 1px;
+}
+
+.stat-box strong {
+    display: block;
+    font-size: 14px;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =====================================
+   6. PUZZLE BOARD
+   NORMAL SIZE: MAXIMUM 520PX
+   PUZZLE IMAGE JS KE ZARIYE AAYEGI
+===================================== */
+
+.game-layout {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.puzzle-container {
+    width: min(88vw, 520px);
+    max-width: 520px;
+    flex: 0 1 520px;
+    padding: 8px;
+    border-radius: 15px;
+    background: rgba(29, 25, 61, .95);
+    border: 1px solid rgba(181, 143, 255, .65);
+    box-shadow:
+        0 0 25px rgba(112, 72, 205, .23),
+        inset 0 0 15px rgba(160, 110, 255, .08);
+}
+
+#puzzleBoard {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    display: grid;
+    overflow: hidden;
+    gap: 3px;
+    border-radius: 8px;
+    background: #0d0c21;
+    box-sizing: border-box;
+}
+
+.puzzle-tile {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 3px;
+    background-image: var(--puzzle-image);
+    background-repeat: no-repeat;
+    cursor: pointer;
+    transition: filter .15s ease;
+}
+
+.puzzle-tile:hover:not(.empty) {
+    filter: brightness(1.25);
+    border-color: #d4b7ff;
+}
+
+.puzzle-tile.empty {
+    background-image: none !important;
+    background: rgba(5, 6, 19, .88);
+    border: 1px dashed rgba(179, 145, 255, .3);
+    cursor: default;
+}
+
+/* =====================================
+   7. GAME MESSAGE AND CONTROLS
+===================================== */
+
+.game-message {
+    text-align: center;
+    color: #b6afd1;
+    font-size: 12px;
+    margin: 17px auto;
+    max-width: 500px;
+    line-height: 1.6;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.control-btn,
+.secondary-btn {
+    color: #e9e0ff;
+    background: rgba(34, 28, 70, .95);
+    border: 1px solid rgba(181, 143, 255, .45);
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.control-btn:hover,
+.secondary-btn:hover {
+    background: #6545a6;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   8. LEVEL COMPLETE BACKGROUND
+   YAHAN ANIME VICTORY CHARACTER IMAGE
+   FILE: jiya/win-bg.jpg
+===================================== */
+
+.win-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(8, 7, 28, .82), rgba(9, 8, 30, .91)),
+        url("jiya/win-bg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.win-content,
+.final-content {
+    width: min(100%, 480px);
+    padding: 35px 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(18, 16, 45, .85);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(130, 82, 255, .2);
+}
+
+.win-symbol {
+    font-size: 48px;
+    color: #d7b4ff;
+    text-shadow: 0 0 25px #9a63ff;
+    margin-bottom: 15px;
+}
+
+.win-content h1,
+.final-content h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 5vw, 38px);
+    color: #d6bbff;
+    margin-bottom: 12px;
+}
+
+.win-content > p:not(.eyebrow),
+.final-content > p {
+    color: #c0b9d7;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.result-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 25px 0;
+}
+
+.result-stats small,
+.result-stats strong {
+    display: block;
+}
+
+.result-stats small {
+    color: #aaa1c9;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.result-stats strong {
+    margin-top: 8px;
+    font-size: 20px;
+}
+
+.win-content .main-btn,
+.final-content .main-btn {
+    display: block;
+    margin: 12px auto;
+    width: min(100%, 280px);
+}
+
+/* =====================================
+   9. FINAL VICTORY BACKGROUND
+   YAHAN ANIME CASTLE / FANTASY IMAGE
+   FILE: jiya/final-bg.jpg
+===================================== */
+
+.final-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background:
+        linear-gradient(rgba(6, 7, 24, .78), rgba(8, 7, 27, .9)),
+        url("jiya/final-bg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.final-content h2 {
+    color: #bba0ff;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.final-content .secondary-btn {
+    display: block;
+    width: min(100%, 280px);
+    margin: 12px auto;
+}
+
+/* =====================================
+   10. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 700px) {
+
+    .level-screen {
+        padding: 25px 14px;
+    }
+
+    .level-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .game-screen {
+        padding: 22px 12px 30px;
+    }
+
+    .game-header {
+        margin-bottom: 18px;
+    }
+
+    .game-header h2 {
+        font-size: 18px;
+    }
+
+    .puzzle-container {
+        width: min(90vw, 420px);
+    }
+
+    .stat-box {
+        gap: 5px;
+        padding: 10px 4px;
+    }
+
+    .stat-icon {
+        font-size: 17px;
+    }
+
+    .stat-box strong {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .level-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .puzzle-container {
+        width: 92vw;
+    }
+
+    .stat-box {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .stat-box small {
+        font-size: 8px;
+    }
+
+    .stat-box strong {
+        font-size: 12px;
+    }
+
+    .control-btn {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+}
+/* LEVEL 1 TO 15 ANIME IMAGES */
+
+.image-level-1  { --puzzle-image: url("image/level 1.png"); }
+.image-level-2  { --puzzle-image: url("image/level 2.png"); }
+.image-level-3  { --puzzle-image: url("image/level 3.png"); }
+.image-level-4  { --puzzle-image: url("image/level 4.png"); }
+.image-level-5  { --puzzle-image: url("image/level 5.png"); }
+.image-level-6  { --puzzle-image: url("image/level 6.png"); }
+.image-level-7  { --puzzle-image: url("image/level 7.png"); }
+.image-level-8  { --puzzle-image: url("image/level 8.png"); }
+.image-level-9  { --puzzle-image: url("image/level 9.png"); }
+.image-level-10 { --puzzle-image: url("image/level 10.png"); }
+.image-level-11 { --puzzle-image: url("image/level 11.png"); }
+.image-level-12 { --puzzle-image: url("image/level 12.png"); }
+.image-level-13 { --puzzle-image: url("image/level 13.png"); }
+.image-level-14 { --puzzle-image: url("image/level 14.png"); }
+.image-level-15 { --puzzle-image: url("image/level 15.png"); }
+/* LEVEL CARDS ANIME PICTURES */
+
+.level-thumbnail {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: #242342;
+    background-image: var(--puzzle-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+}
