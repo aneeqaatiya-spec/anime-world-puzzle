@@ -716,8 +716,8 @@ button {
 }
 /* LEVEL 1 TO 15 ANIME IMAGES */
 
-.image-level-1  { --puzzle-image: url("image/level 1.png"); }
-.image-level-2  { --puzzle-image: url("image/level 2.png"); }
+.image-level-1  { --puzzle-image: url("level 1.png"); }
+.image-level-2  { --puzzle-image: url("level 2.png"); }
 .image-level-3  { --puzzle-image: url("image/level 3.png"); }
 .image-level-4  { --puzzle-image: url("image/level 4.png"); }
 .image-level-5  { --puzzle-image: url("image/level 5.png"); }
